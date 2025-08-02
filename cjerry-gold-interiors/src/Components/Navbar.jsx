@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail } from 'lucide-react';
-import logo from '../assets/logo.jpg';
+import lo from '../assets/logo.svg';
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -32,7 +33,9 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#f8f8ed] shadow-sm border-b border-gray-200 py-5">
+       <nav className="fixed top-0 left-0 w-full z-50 bg-[#f8f8ed] shadow-sm border-b border-gray-200 py-">
+   
+   
      
 
       {/* Top Bar */}
@@ -46,34 +49,39 @@ const Navbar = () => {
      
      
       {/* Main Navbar */}
-      <div className="max-w-7xl  mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center bg-[#f8f8ed] ">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-             <img 
-            src={logo}
-            alt="Cherry Gold Interiors Logo"
-            className="w-10 h-10 object-contain" // Adjust size as needed
-            loading="lazy"
-            
-          />
-        </Link>
+      <div className="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center bg-[#f8f8ed]">
+  {/* Logo */}
+  <Link to="/" className="flex items-center gap-3 group">
+    <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: "#f8f8ed" }}>
+      <img
+        src={lo}
+        alt="Cherry Gold Interiors Logo"
+        className="w-16 h-16 object-contain transition-transform duration-300 group-hover:scale-110"
+        loading="lazy"
+      />
+    </div>
+    {/* <span className="text-xl font-serif font-bold text-[#3A2C0D] group-hover:text-[#FFD700] transition-colors">
+      Cherry Gold Interiors
+    </span> */}
+  </Link>
 
-        {/* Nav Links - Desktop */}
-        <div className="hidden md:flex items-center space-x-6 ">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`text-lg font-serif transition-all ${
-                isActive(item.path)
-                  ? 'text-[#FFD700] font-semibold border-b-2 border-[#FFD700]'
-                  : 'text-[#3A2C0D] hover:text-[#FFD700] hover:border-b-2 hover:border-[#FFD700]'
-              } py-1`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+  {/* Nav Links */}
+  <div className="hidden md:flex items-center space-x-6">
+    {navItems.map((item) => (
+      <Link
+        key={item.path}
+        to={item.path}
+        className={`text-lg font-serif transition-all ${
+          isActive(item.path)
+            ? 'text-[#FFD700] font-semibold border-b-2 border-[#FFD700]'
+            : 'text-[#3A2C0D] hover:text-[#FFD700] hover:border-b-2 hover:border-[#FFD700]'
+        } py-1`}
+      >
+        {item.label}
+      </Link>
+    ))}
+  </div>
+
 
         {/* CTA Button */}
         {/* <div className="hidden md:block">

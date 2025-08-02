@@ -17,7 +17,10 @@ const CostEstimator = () => {
     { id: 'kitchen', name: 'Modular Kitchen', baseRate: 1500 },
     { id: 'wardrobe', name: 'Wardrobe', baseRate: 1200 },
     { id: 'tv-unit', name: 'TV Unit', baseRate: 1300 },
+      { id: 'Wall paneling', name: 'Wall paneling', baseRate:550 },
+       { id: 'Wall paneling', name: 'Wall paneling', baseRate:450 },
     { id: 'false-ceiling', name: 'False Ceiling', baseRate: 100 },
+    { id: 'complete-home-interiors', name: 'Complete Home-interiors', baseRate: 1800 },
     { id: 'complete-home', name: 'Complete Home', baseRate: 1200 }
   ];
 

@@ -69,16 +69,16 @@ const WarrantySection = () => {
               <div>
                 <h4 className="font-semibold mb-2">Warranty Period:</h4>
                 <ul className="space-y-1 text-sm opacity-90">
-                  <li>• Modular Kitchen: 5 years</li>
+                  <li>• Modular Kitchen: 10 years</li>
                   <li>• Wardrobes: 5 years</li>
-                  <li>• TV Units: 3 years</li>
-                  <li>• False Ceiling: 2 years</li>
+                  <li>• TV Units: 2 years</li>
+                  <li>• False Ceiling: 5 years</li>
                 </ul>
               </div>
             </div>
             <div className="mt-6">
               <Link to="/about">
-              <button className="bg-red-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors">
+              <button className="bg-gradient-to-br from-white to-gray text-white px-8 py-3 rounded-2xl font-medium hover:bg-yellow-600 transition-all duration-200 transform hover:scale-105">
                 View Full Warranty Terms
               </button>
               </Link>

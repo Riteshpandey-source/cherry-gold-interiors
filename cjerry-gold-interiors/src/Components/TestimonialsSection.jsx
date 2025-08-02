@@ -99,7 +99,7 @@ const TestimonialsSection = () => {
                 <div className="text-sm text-gray-500">Years Warranty</div>
               </div>
             </div>
-            <button className="bg-red-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-orange-700 transition-colors">
+            <button className="bg-gradient-to-br from-white to-gray text-white px-8 py-3 rounded-2xl font-medium hover:bg-yellow-600 transition-all duration-200 transform hover:scale-105">
               Share Your Experience
             </button>
           </div>

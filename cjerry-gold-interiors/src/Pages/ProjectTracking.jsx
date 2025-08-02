@@ -218,7 +218,7 @@ const ProjectTracking = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/services">
-            <button className="bg-red-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-red-800 transition-colors">
+            <button className="bg-gradient-to-br from-white to-gray text-white px-8 py-3 rounded-2xl font-medium hover:bg-yellow-600 transition-all duration-200 transform hover:scale-105">
               Contact Support
             </button>
            </Link>
@@ -228,7 +228,7 @@ const ProjectTracking = () => {
                       rel="noopener noreferrer"
                       // className="flex items-center space-x-3 p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors"
                     >
-            <button className="bg-red-600 text-white  px-6 py-3 rounded-lg font-medium hover:bg-red-800 hover:text-white transition-colors">
+            <button className="bg-gradient-to-br from-white to-gray text-white px-8 py-3 rounded-2xl font-medium hover:bg-yellow-600 transition-all duration-200 transform hover:scale-105">
                                
                       
                      

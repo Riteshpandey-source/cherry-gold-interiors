@@ -433,10 +433,11 @@ const Services = () => {
                   <div className="mt-6 p-4 bg-green-50 rounded-lg">
                     <h4 className="font-medium text-gray-900 mb-2">Service Areas:</h4>
                     <ul className="text-sm text-gray-600 space-y-1">
-                      <li>• Mumbai & Navi Mumbai</li>
-                      <li>• Delhi NCR</li>
-                      <li>• Bangalore</li>
+                       <li>• Kolkata </li>
+                      <li>• Mumbai </li>
                       <li>• Pune</li>
+      
+                      <li>• Rachi</li>
                       <li>• Hyderabad</li>
                       <li>• Other cities on request</li>
                     </ul>

@@ -328,7 +328,7 @@ const Portfolio = () => {
             <Link to="/services">
             <button 
               onClick={() => alert('Get Free Consultation clicked!')}
-              className="bg-red-500 text-white px-8 py-3 rounded-lg font-medium  hover:bg-orange-700 transition-all duration-200 transform hover:scale-105"
+              className="bg-gradient-to-br from-white to-gray text-white px-8 py-3 rounded-2xl font-medium hover:bg-yellow-600 transition-all duration-200 transform hover:scale-105"
             >
               Get Free Consultation
             </button>

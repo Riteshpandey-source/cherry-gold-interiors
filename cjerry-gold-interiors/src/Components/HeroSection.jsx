@@ -1,5 +1,6 @@
+
 import React, { useState, useEffect } from 'react';
-import { Calendar, Phone, Mail, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import heroInterior1 from "../assets/hero-interior.jpg";
 import hi from "../assets/hi.jpeg";
 import img1 from "../assets/6.png";
@@ -10,20 +11,20 @@ const HeroSection = () => {
     name: '',
     email: '',
     phone: '',
-    service: '',
-    message: ''
+    service: ''
   });
 
-  // Carousel state
   const [currentSlide, setCurrentSlide] = useState(0);
   const images = [
     { src: heroInterior1, alt: "Modern living room design" },
     { src: hi, alt: "Elegant kitchen interior" },
-    { src: img1, alt: "interior design" },
+    { src: img1, alt: "Interior design" },
     { src: img2, alt: "Stylish bedroom design" }
   ];
 
-  // Auto slide effect
+  const [showForm, setShowForm] = useState(false);
+
+  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % images.length);
@@ -34,6 +35,7 @@ const HeroSection = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
+    setShowForm(false);
   };
 
   const handleChange = (e) => {
@@ -43,20 +45,13 @@ const HeroSection = () => {
     });
   };
 
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-  };
+  const goToSlide = (index) => setCurrentSlide(index);
+  const goToPrevSlide = () => setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
+  const goToNextSlide = () => setCurrentSlide((prev) => (prev + 1) % images.length);
 
-  const goToPrevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
-  };
-
-  const goToNextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % images.length);
-  };
 
   return (
-    <section className="relative min-h-screen overflow-hidden  bg-gray-900">
+    <section className=" relative min-h-screen overflow-hidden  bg-gray-900">
       {/* Carousel Background */}
       <div className="absolute inset-0">
         <div className="relative w-full h-full">
@@ -117,9 +112,9 @@ const HeroSection = () => {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Transform Your{' '}
+                Transform your {' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-400">
-                  Dream Space
+                space into Palace
                 </span>
               </h1>
 
@@ -169,67 +164,37 @@ const HeroSection = () => {
               </div> */}
             {/* </div> */}
 
-            {/* Contact Info - Mobile only */}
-            <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
-              <div className="flex items-center space-x-2 bg-white p-3 rounded-lg shadow bg-gradient-to-r from-yellow-400">
-                <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-red-700" />
-                <div>
-                  <p className="text-xs sm:text-sm font-medium text-gray-900">Call Us</p>
-                  <p className="text-xs sm:text-sm text-gray-600">+91 9433889668</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2 bg-white p-3 rounded-lg shadow bg-gradient-to-r from-yellow-400">
-                <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-red-700" />
-                <div>
-                  <p className="text-xs sm:text-sm font-medium text-gray-900">Email</p>
-                  <p className="text-xs sm:text-sm text-gray-600">info@cherrygold.com</p>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Book Button */}
+      {!showForm && (
+        <div className="relative z-10 flex  mt-10">
+          <button
+            onClick={() => setShowForm(true)}
+            className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl text-lg font-semibold shadow-lg transition-transform hover:scale-105"
+          >
+            Book
+          </button>
+        </div>
+      )}
 
-          {/* Right Side - Form */}
-          <div className="bg-[#f1f1de] rounded-2xl sm:rounded-3xl shadow-xl sm:shadow-2xl p-6 sm:p-8 lg:mx-8 w-full order-1 lg:order-2">
-            <div className="text-center mb-4 sm:mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Book Free Consultation</h2>
-              <p className="text-gray-600 text-xs sm:text-sm">Get personalized design solutions for your space</p>
+      {/* Form Popup */}
+      {showForm && (
+        <div className="absolute inset-0 flex justify-center items-center z-20">
+          <div className="bg-[#f1f1de] rounded-2xl p-6 w-full max-w-lg relative shadow-2xl">
+            {/* Close Button */}
+            <button onClick={() => setShowForm(false)} className="absolute top-3 right-3 text-gray-600 hover:text-black">
+              <X className="w-6 h-6" />
+            </button>
+
+            <div className="text-center mb-4">
+              <h2 className="text-2xl font-bold text-gray-900">Book Free Consultation</h2>
+              <p className="text-gray-600 text-sm">Get personalized design solutions for your space</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                placeholder="Enter your full name"
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
-              />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                placeholder="Enter your email"
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
-              />
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-                placeholder="Enter your phone number"
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
-              />
-              <select
-                name="service"
-                value={formData.service}
-                onChange={handleChange}
-                required
-                className="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500"
-              >
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input type="text" name="name" value={formData.name} onChange={handleChange} required placeholder="Enter your full name" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
+              <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="Enter your email" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
+              <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required placeholder="Enter your phone number" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
+              <select name="service" value={formData.service} onChange={handleChange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
                 <option value="">Select a service</option>
                 <option value="modular-kitchen">Modular Kitchen</option>
                 <option value="wardrobe">Wardrobe</option>
@@ -239,7 +204,7 @@ const HeroSection = () => {
                 <option value="complete-home">Complete Home Interior</option>
                 <option value="other">Other</option>
               </select>
-                {/* <textarea
+              {/* <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
@@ -247,16 +212,13 @@ const HeroSection = () => {
                 placeholder="Tell us about your project..."
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 resize-none"
               /> */}
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-white py-2 sm:py-3 px-4 sm:px-6 rounded-lg font-medium hover:from-yellow-600 hover:to-yellow-700 transform hover:scale-105 transition-all shadow-md text-sm sm:text-base"
-              >
-                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 inline mr-2" />
-                Book Free Consultation
+              <button type="submit" className="w-full bg-gradient-to-r from-gray-900 to-red-800  text-white py-3 px-6 rounded-lg font-medium hover:from-yellow-600 hover:to-yellow-700 transform hover:scale-105 transition-all shadow-md">
+                <Calendar className="w-5 h-5 inline mr-2" />
+                Book Now
               </button>
             </form>
 
-            <div className="mt-4 sm:mt-6 text-center">
+            <div className="mt-4 text-center">
               <p className="text-xs sm:text-sm text-gray-500">
                 Or call us directly at{' '}
                 <a href="tel:+919433889668" className="text-orange-600 font-medium hover:underline">
@@ -266,9 +228,15 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
+        )}
+       </div>
+       </div>
       </div>
+            
+     
     </section>
   );
 };
 
 export default HeroSection;
+

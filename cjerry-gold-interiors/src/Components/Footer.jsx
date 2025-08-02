@@ -5,12 +5,18 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1f0909e2] text-[#F5F5F5]">
+    <footer className="bg-red-800 text-[#F5F5F5]">
       {/* Main Footer */}
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <p className="text-base sm:text-lg text-[#FFD700]">
+                Bringing a Cherished Life with Golden Moments
+              </p>
+              <br></br>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
+            
             <div className="flex items-center space-x-2 mb-6">
               <div className="bg-[#FFD700] text-[#3A2C0D] p-2 rounded-lg">
                 <span className="font-bold text-lg">CG</span>
@@ -21,18 +27,18 @@ const Footer = () => {
               Transforming homes with premium interior design solutions. 15 years of expertise in creating beautiful, functional spaces.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
+              <a href="https://www.facebook.com/share/16rBKYqwHA/" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
+              <a href="https://www.instagram.com/cherrygoldinteriors?igsh=bDNsd216ZDMzbmVs" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
+              {/* <a href="#" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
               <a href="#" className="bg-[#2A2A2A] p-2 rounded-lg hover:bg-[#FFD700] hover:text-[#3A2C0D] transition-colors">
                 <Youtube className="w-5 h-5" />
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -151,10 +157,10 @@ const Footer = () => {
             <div className="flex items-center space-x-4">
               <p className="text-[#999999] text-sm">Follow Us:</p>
               <div className="flex space-x-2">
-                <a href="#" className="text-[#999999] hover:text-[#FFD700]">
+                <a href="https://www.facebook.com/share/16rBKYqwHA/" className="text-[#999999] hover:text-[#FFD700]">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="#" className="text-[#999999] hover:text-[#FFD700]">
+                <a href="https://www.instagram.com/cherrygoldinteriors?igsh=bDNsd216ZDMzbmVs" className="text-[#999999] hover:text-[#FFD700]">
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a href="#" className="text-[#999999] hover:text-[#FFD700]">

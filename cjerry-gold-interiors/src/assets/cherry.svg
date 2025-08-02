@@ -1,0 +1,12 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cherry 1 -->
+  <circle cx="25" cy="20" r="10" fill="#FF4040" />
+  <path d="M25 20 Q30 30 35 20" stroke="#FF4040" stroke-width="2" fill="none" />
+  <!-- Cherry 2 -->
+  <circle cx="30" cy="25" r="10" fill="#FF4040" />
+  <path d="M30 25 Q35 35 40 25" stroke="#FF4040" stroke-width="2" fill="none" />
+  <!-- Stem -->
+  <path d="M27 10 Q25 5 23 10" stroke="#3A2C0D" stroke-width="3" fill="none" />
+  <!-- Leaf -->
+  <path d="M23 10 Q20 5 17 10 Q15 15 17 20 Q20 15 23 10" fill="#4CAF50" stroke="#3A2C0D" stroke-width="1" />
+</svg>

@@ -1,4 +1,3 @@
-
 import { useState, useRef, useEffect } from "react";
 import { 
   MessageCircle, 
@@ -60,7 +59,6 @@ const ChatBot = () => {
       addBotMessage("Hello! 👋 Welcome to Cherry Gold Interiors! I'm your AI assistant here to help you with:\n\n🏠 Interior design guidance\n📞 Booking consultations\n💰 Budget estimation\n📋 Project tracking\n❓ Answering your questions\n\nHow can I assist you today?", [
         { text: "Get Budget Estimate", action: () => handleOptionClick("Get Budget Estimate") },
         { text: "Book Consultation", action: () => handleOptionClick("Book Consultation") },
-        // { text: "Track My Project", action: () => handleOptionClick("Track My Project") },
         { text: "Browse Services", action: () => handleOptionClick("Browse Services") },
         { text: "How We Work", action: () => handleOptionClick("How We Work") },
         { text: "FAQ & Help", action: () => handleOptionClick("FAQ") }
@@ -561,61 +559,52 @@ const ChatBot = () => {
 
   return (
     <>
-      {!isOpen && (
-        <button
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-lg z-40 bg-gradient-to-br from-yellow-400 to-yellow-500 hover:from-red-600 hover:to-red-600 transition-colors text-white flex items-center justify-center"
-        >
-          <MessageCircle className="w-6 h-6" />
-        </button>
-      )}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`fixed bottom-8 right-4 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-lg z-50 flex items-center justify-center transition-colors ${
+          isOpen
+            ? 'bg-red-600 hover:bg-red-700 border border-white/30 hover:border-white/50'
+            : 'bg-gradient-to-br from-yellow-400 to-yellow-600 hover:from-red-600 hover:to-red-700'
+        } text-white`}
+      >
+        {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
+      </button>
 
       {isOpen && (
-        <div className="fixed bottom-6 right-6 w-96 h-[600px] bg-white border border-gray-200 rounded-lg shadow-lg z-40 flex flex-col">
-          <div className="bg-gradient-to-br from-yellow-400 to-yellow-500 text-white rounded-t-lg py-3 px-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Bot className="w-5 h-5" />
-                <h3 className="text-sm font-semibold">Cherry Gold AI Assistant</h3>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-white/20 h-8 w-8 rounded-full border border-white/30 hover:border-white/50 transition-all flex items-center justify-center"
-              >
-                <X className="w-5 h-5" />
-              </button>
+        <div className="fixed bottom-24 right-4 w-[90vw] max-w-[400px] h-[calc(100vh-120px)] max-h-[600px] sm:w-96 sm:max-w-[450px] sm:h-[600px] sm:bottom-20 bg-white border border-gray-200 rounded-lg shadow-lg z-50 flex flex-col">
+          <div className="bg-gradient-to-br from-yellow-400 to-red-600 text-white rounded-t-lg py-3 px-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-bold">🍒 Cherry Gold Interiors</span>
             </div>
-            <div className="flex items-center gap-1 text-xs">
-              <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-              <span>Online • Typically replies instantly</span>
-            </div>
+            <button onClick={() => setIsOpen(false)} className="text-white hover:text-gray-200">
+              <X className="w-6 h-6" />
+            </button>
           </div>
-
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
             {messages.map((message) => (
               <div key={message.id} className="space-y-2">
                 <div className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`flex items-start gap-2 max-w-[80%] ${message.type === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${message.type === 'user' ? 'bg-yellow-600' : 'bg-gradient-to-br from-yellow-400 to-yellow-500'}`}>
+                    <div className={`w-6 h-6 rounded-full flex items-center justify-center ${message.type === 'user' ? 'bg-yellow-600' : 'bg-gradient-to-br from-yellow-400 to-red-600'}`}>
                       {message.type === 'user' ? (
                         <User className="w-3 h-3 text-white" />
                       ) : (
                         <Bot className="w-3 h-3 text-white" />
                       )}
                     </div>
-                    <div className={`rounded-lg p-3 ${message.type === 'user' ? 'bg-yellow-100 text-yellow-800' : 'bg-yellow-100 text-yellow-900'}`}>
-                      <div className="text-sm whitespace-pre-line">{message.content}{message.showProjectTracker && message.options && message.options.length > 0 ? message.options.map(opt => <span key={opt.text} className="text-blue-600">{opt.text}</span>) : null}</div>
+                    <div className={`rounded-lg p-2 sm:p-3 ${message.type === 'user' ? 'bg-yellow-100 text-yellow-800' : 'bg-yellow-50 text-yellow-900'}`}>
+                      <div className="text-xs sm:text-sm whitespace-pre-line">{message.content}{message.showProjectTracker && message.options && message.options.length > 0 ? message.options.map(opt => <span key={opt.text} className="text-red-600">{opt.text}</span>) : null}</div>
                     </div>
                   </div>
                 </div>
 
                 {message.options && (
-                  <div className="flex flex-wrap gap-2 ml-8">
+                  <div className="flex flex-wrap gap-2 ml-6 sm:ml-8">
                     {message.options.map((option, index) => (
                       <button
                         key={index}
                         onClick={() => option.action()}
-                        className="text-xs bg-yellow-100 text-yellow-800 border border-yellow-300 rounded px-2 py-1 hover:bg-yellow-200 transition-colors"
+                        className="text-xs sm:text-sm bg-gradient-to-br from-yellow-200 to-red-300 text-white border border-red-300 rounded px-3 py-1.5 hover:from-yellow-300 hover:to-red-400 transition-colors"
                       >
                         {option.text}
                       </button>
@@ -624,8 +613,8 @@ const ChatBot = () => {
                 )}
 
                 {message.showBudgetCalculator && (
-                  <div className="ml-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
-                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800">
+                  <div className="ml-6 sm:ml-8 p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
+                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800 text-sm sm:text-base">
                       <Calculator className="w-4 h-4 text-yellow-600" />
                       Budget Calculator
                     </h4>
@@ -637,7 +626,7 @@ const ChatBot = () => {
                           placeholder="e.g. 10"
                           value={budgetCalc.height}
                           onChange={(e) => setBudgetCalc(prev => ({ ...prev, height: e.target.value }))}
-                          className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                          className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         />
                       </div>
                       <div>
@@ -647,14 +636,14 @@ const ChatBot = () => {
                           placeholder="e.g. 12"
                           value={budgetCalc.width}
                           onChange={(e) => setBudgetCalc(prev => ({ ...prev, width: e.target.value }))}
-                          className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                          className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         />
                       </div>
                     </div>
                     <div>
                       <label className="text-xs text-yellow-600">Package</label>
                       <select 
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         value={budgetCalc.package}
                         onChange={(e) => setBudgetCalc(prev => ({ ...prev, package: e.target.value }))}
                       >
@@ -663,16 +652,16 @@ const ChatBot = () => {
                         <option value="luxury">Luxury - ₹2,500/sqft</option>
                       </select>
                     </div>
-                    <button onClick={calculateBudget} className="w-full bg-yellow-600 text-white rounded p-2 hover:bg-yellow-700">
+                    <button onClick={calculateBudget} className="w-full bg-gradient-to-br from-yellow-400 to-red-600 text-white rounded p-2 hover:from-yellow-500 hover:to-red-700 text-xs sm:text-sm">
                       Calculate Budget
                     </button>
                   </div>
                 )}
 
                 {message.showLeadForm && (
-                  <div className="ml-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
-                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800">
-                      <Calendar className="w-4 h-4text-yellow-600" />
+                  <div className="ml-6 sm:ml-8 p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
+                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800 text-sm sm:text-base">
+                      <Calendar className="w-4 h-4 text-yellow-600" />
                       Book Free Consultation
                     </h4>
                     <div className="space-y-2">
@@ -680,28 +669,28 @@ const ChatBot = () => {
                         placeholder="Full Name *"
                         value={leadData.name}
                         onChange={(e) => setLeadData(prev => ({ ...prev, name: e.target.value }))}
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                       />
                       <input
                         placeholder="Phone Number *"
                         value={leadData.phone}
                         onChange={(e) => setLeadData(prev => ({ ...prev, phone: e.target.value }))}
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                       />
                       <input
                         placeholder="Email Address *"
                         value={leadData.email}
                         onChange={(e) => setLeadData(prev => ({ ...prev, email: e.target.value }))}
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                       />
                       <input
                         placeholder="City"
                         value={leadData.city}
                         onChange={(e) => setLeadData(prev => ({ ...prev, city: e.target.value }))}
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                       />
                       <select 
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         value={leadData.roomType}
                         onChange={(e) => setLeadData(prev => ({ ...prev, roomType: e.target.value }))}
                       >
@@ -714,7 +703,7 @@ const ChatBot = () => {
                         <option value="office">Office</option>
                       </select>
                       <select 
-                        className="w-full p-2 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                        className="w-full p-2 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         value={leadData.budget}
                         onChange={(e) => setLeadData(prev => ({ ...prev, budget: e.target.value }))}
                       >
@@ -725,15 +714,15 @@ const ChatBot = () => {
                         <option value="10+">₹10+ Lakhs</option>
                       </select>
                     </div>
-                    <button onClick={submitLeadForm} className="w-full bg-yellow-600 text-white rounded p-2 hover:bg-yellow-700">
+                    <button onClick={submitLeadForm} className="w-full bg-gradient-to-br from-yellow-400 to-red-600 text-white rounded p-2 hover:from-yellow-500 hover:to-red-700 text-xs sm:text-sm">
                       Book Consultation
                     </button>
                   </div>
                 )}
 
                 {message.showProjectTracker && (
-                  <div className="ml-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
-                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800">
+                  <div className="ml-6 sm:ml-8 p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg space-y-3">
+                    <h4 className="font-semibold flex items-center gap-2 text-yellow-800 text-sm sm:text-base">
                       <CheckCircle className="w-4 h-4 text-yellow-600" />
                       Project Status Tracker
                     </h4>
@@ -743,7 +732,7 @@ const ChatBot = () => {
                           placeholder="Enter your project name or Unique Work Code (UWC)"
                           value={projectCode}
                           onChange={(e) => setProjectCode(e.target.value)}
-                          className="w-full p-2 pl-10 border border-yellow-300 rounded text-sm bg-white text-yellow-900"
+                          className="w-full p-2 pl-10 border border-yellow-300 rounded text-xs sm:text-sm bg-white text-yellow-900"
                         />
                         <Search className="absolute left-2 top-2.5 w-5 h-5 text-yellow-400" />
                       </div>
@@ -751,62 +740,62 @@ const ChatBot = () => {
                         Example: Ishma or CG2024001 (Try this for demo)
                       </div>
                     </div>
-                    <button onClick={trackProject} className="w-full bg-yellow-600 text-white rounded p-2 hover:bg-yellow-700">
+                    <button onClick={trackProject} className="w-full bg-gradient-to-br from-yellow-400 to-red-600 text-white rounded p-2 hover:from-yellow-500 hover:to-red-700 text-xs sm:text-sm">
                       Track Project
                     </button>
 
                     {projectData && (
                       <div className="space-y-4 mt-4">
-                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                             <div>
-                              <h5 className="text-sm text-yellow-600">Customer Name</h5>
-                              <p className="text-base font-semibold  text-yellow-900">{projectData.customerName}</p>
+                              <h5 className="text-xs sm:text-sm text-yellow-600">Customer Name</h5>
+                              <p className="text-sm sm:text-base font-semibold text-yellow-900">{projectData.customerName}</p>
                             </div>
                             <div>
-                              <h5 className="text-sm  text-yellow-600">Project Type</h5>
-                              <p className="text-base font-semibold text-yellow-900">{projectData.projectType}</p>
+                              <h5 className="text-xs sm:text-sm text-yellow-600">Project Type</h5>
+                              <p className="text-sm sm:text-base font-semibold text-yellow-900">{projectData.projectType}</p>
                             </div>
                             <div>
-                              <h5 className="text-sm  text-yellow-600">Start Date</h5>
-                              <p className="text-base font-semibold text-yellow-900">{projectData.startDate}</p>
+                              <h5 className="text-xs sm:text-sm text-yellow-600">Start Date</h5>
+                              <p className="text-sm sm:text-base font-semibold text-yellow-900">{projectData.startDate}</p>
                             </div>
                             <div>
-                              <h5 className="text-sm  text-yellow-600">Expected Completion</h5>
-                              <p className="text-base font-semibold  text-yellow-900">{projectData.expectedCompletion}</p>
+                              <h5 className="text-xs sm:text-sm text-yellow-600">Expected Completion</h5>
+                              <p className="text-sm sm:text-base font-semibold text-yellow-900">{projectData.expectedCompletion}</p>
                             </div>
                           </div>
-                          <div className="mt-4">
+                          <div className="mt-3 sm:mt-4">
                             <div className="flex items-center justify-between mb-2">
-                              <h5 className="text-sm  text-yellow-600">Progress</h5>
-                              <span className="text-sm font-semibold  text-yellow-900">{projectData.progress}%</span>
+                              <h5 className="text-xs sm:text-sm text-yellow-600">Progress</h5>
+                              <span className="text-xs sm:text-sm font-semibold text-yellow-900">{projectData.progress}%</span>
                             </div>
                             <div className="w-full bg-gray-200 rounded-full h-2">
                               <div 
-                                className=" text-yellow-500 h-2 rounded-full transition-all duration-300"
+                                className="bg-yellow-500 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${projectData.progress}%` }}
                               ></div>
                             </div>
                           </div>
                         </div>
 
-                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                          <h4 className="text-lg font-bold text-yellow-900 mb-4">Project Timeline</h4>
-                          <div className="space-y-4">
+                        <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <h4 className="text-sm sm:text-lg font-bold text-yellow-900 mb-3 sm:mb-4">Project Timeline</h4>
+                          <div className="space-y-3 sm:space-y-4">
                             {projectData.stages.map((stage) => (
-                              <div key={stage.id} className="flex items-center space-x-4">
+                              <div key={stage.id} className="flex items-center space-x-3 sm:space-x-4">
                                 <div className="flex-shrink-0">
                                   {getStatusIcon(stage.status)}
                                 </div>
                                 <div className="flex-1">
                                   <div className="flex items-center justify-between">
-                                    <h5 className="text-base font-semiboldtext-yellow-900">{stage.name}</h5>
-                                    <span className={`px-3 py-1 rounded-full text-sm ${getStatusColor(stage.status)}`}>
+                                    <h5 className="text-sm sm:text-base font-semibold text-yellow-900">{stage.name}</h5>
+                                    <span className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm ${getStatusColor(stage.status)}`}>
                                       {stage.status.charAt(0).toUpperCase() + stage.status.slice(1)}
                                     </span>
                                   </div>
-                                  <p className="text-sm text-yellow-900 mt-1">
-                                    <Calendar className="w-4 h-4 inline mr-1 text-yellow-400" />
+                                  <p className="text-xs sm:text-sm text-yellow-900 mt-1">
+                                    <Calendar className="w-3 sm:w-4 h-3 sm:h-4 inline mr-1 text-yellow-400" />
                                     {stage.date}
                                   </p>
                                 </div>
@@ -815,24 +804,24 @@ const ChatBot = () => {
                           </div>
                         </div>
 
-                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                          <h4 className="text-lg font-bold text-yellow-900 mb-4">Recent Updates</h4>
-                          <div className="space-y-4">
+                        <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <h4 className="text-sm sm:text-lg font-bold text-yellow-900 mb-3 sm:mb-4">Recent Updates</h4>
+                          <div className="space-y-3 sm:space-y-4">
                             {projectData.updates.map((update) => (
-                              <div key={update.id} className="border-l-4 border text-yellow-500 pl-6 pb-4">
+                              <div key={update.id} className="border-l-4 border-yellow-500 pl-4 sm:pl-6 pb-3 sm:pb-4">
                                 <div className="flex items-center justify-between mb-2">
-                                  <h5 className="text-base font-semibold text-yellow-900">{update.title}</h5>
-                                  <span className="text-sm text-yellow-600">{update.date}</span>
+                                  <h5 className="text-sm sm:text-base font-semibold text-yellow-900">{update.title}</h5>
+                                  <span className="text-xs sm:text-sm text-yellow-600">{update.date}</span>
                                 </div>
-                                <p className="text-yellow-700 mb-2">{update.description}</p>
+                                <p className="text-xs sm:text-sm text-yellow-700 mb-2">{update.description}</p>
                                 {update.images && update.images.length > 0 && (
-                                  <div className="grid grid-cols-1 gap-4">
+                                  <div className="grid grid-cols-1 gap-3 sm:gap-4">
                                     {update.images.map((image, index) => (
                                       <img
                                         key={index}
                                         src={image}
                                         alt={`Update ${update.id} - ${index + 1}`}
-                                        className="w-full h-32 object-cover rounded-lg border border-indigo-200"
+                                        className="w-full h-24 sm:h-32 object-cover rounded-lg border border-yellow-200"
                                       />
                                     ))}
                                   </div>
@@ -842,16 +831,16 @@ const ChatBot = () => {
                           </div>
                         </div>
 
-                        <div className="p-4bg-gradient-to-br from-amber-400 to-orange-500 rounded-lg text-white text-center">
-                          <h4 className="text-lg font-bold mb-2">Need Help?</h4>
-                          <p className="text-sm mb-4 opacity-90">
+                        <div className="p-3 sm:p-4 bg-gradient-to-br from-yellow-400 to-red-600 rounded-lg text-white text-center">
+                          <h4 className="text-sm sm:text-lg font-bold mb-2">Need Help?</h4>
+                          <p className="text-xs sm:text-sm mb-3 sm:mb-4 opacity-90">
                             Can't find your service number or have questions about your project?
                           </p>
                           <div className="flex flex-wrap justify-center gap-2">
-                            <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            <button className="bg-red-600 text-white px-3 sm:px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-xs sm:text-sm">
                               Contact Support
                             </button>
-                            <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            <button className="bg-red-600 text-white px-3 sm:px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-xs sm:text-sm">
                               WhatsApp Us
                             </button>
                           </div>
@@ -866,10 +855,10 @@ const ChatBot = () => {
             {isTyping && (
               <div className="flex justify-start">
                 <div className="flex items-start gap-2 max-w-[80%]">
-                  <div className="w-6 h-6 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center">
+                  <div className="w-6 h-6 bg-gradient-to-br from-yellow-400 to-red-600 rounded-full flex items-center justify-center">
                     <Bot className="w-3 h-3 text-white" />
                   </div>
-                  <div className="bg-gray-100 rounded-lg p-3">
+                  <div className="bg-gray-100 rounded-lg p-2 sm:p-3">
                     <div className="flex space-x-1">
                       <div className="w-2 h-2 bg-yellow-500 rounded-full animate-bounce"></div>
                       <div className="w-2 h-2 bg-yellow-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
@@ -882,26 +871,41 @@ const ChatBot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <div className="p-4 border-t border-gray-200">
-            <div className="flex gap-2">
+          <div className="p-3 sm:p-4 border-t border-gray-200">
+            <div className="flex gap-2 items-center">
               <input
                 placeholder="Type your message..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                className="flex-1 p-2 border border-gray-300 rounded text-sm bg-white text-gray-900"
+                className="flex-1 p-2 sm:p-3 border border-gray-300 rounded text-xs sm:text-sm bg-white text-gray-900 min-h-[40px]"
               />
-              <button onClick={handleSendMessage} className="p-2 bg-yellow-600 text-white rounded flex items-center justify-center hover:bg-yellow-700 transition-colors">
+              <button onClick={handleSendMessage} className="p-2 sm:p-3 bg-gradient-to-br from-yellow-400 to-red-600 text-white rounded flex items-center justify-center hover:from-yellow-500 hover:to-red-700 transition-colors">
                 <Send className="w-4 h-4" />
               </button>
             </div>
           </div>
         </div>
       )}
+
+      <style jsx>{`
+        @media (max-width: 640px) {
+          .fixed.bottom-24.right-4 {
+            bottom: 6rem;
+            right: 0.5rem;
+            width: calc(100vw - 1rem);
+            height: calc(100vh - 120px);
+            max-height: none;
+            border-radius: 0;
+          }
+          .fixed.bottom-8.right-4 {
+            bottom: 2rem;
+            right: 1rem;
+          }
+        }
+      `}</style>
     </>
   );
 };
 
 export default ChatBot;
-
-
