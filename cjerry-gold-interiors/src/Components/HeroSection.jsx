@@ -1,20 +1,15 @@
-
 import React, { useState, useEffect } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import heroInterior1 from "../assets/hero-interior.jpg";
-import hi from "../assets/hi.jpeg";
-import img1 from "../assets/6.png";
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import heroInterior1 from "../assets/3.png";
+import hi from "../assets/55.png";
+import img1 from "../assets/2.png";
 import img2 from "../assets/5.png";
+import ConsultationModal from '../Components/ConsultationModal';
 
 const HeroSection = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: ''
-  });
-
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const images = [
     { src: heroInterior1, alt: "Modern living room design" },
     { src: hi, alt: "Elegant kitchen interior" },
@@ -22,36 +17,27 @@ const HeroSection = () => {
     { src: img2, alt: "Stylish bedroom design" }
   ];
 
-  const [showForm, setShowForm] = useState(false);
-
-  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % images.length);
     }, 5000);
     return () => clearInterval(interval);
   }, [images.length]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setShowForm(false);
-  };
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  
+   // 👇 Auto-open popup after 4 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsModalOpen(true);
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const goToSlide = (index) => setCurrentSlide(index);
   const goToPrevSlide = () => setCurrentSlide((prev) => (prev - 1 + images.length) % images.length);
   const goToNextSlide = () => setCurrentSlide((prev) => (prev + 1) % images.length);
 
-
   return (
-    <section className=" relative min-h-screen overflow-hidden  bg-gray-900">
+    <section className="relative min-h-screen overflow-hidden bg-gray-900">
       {/* Carousel Background */}
       <div className="absolute inset-0">
         <div className="relative w-full h-full">
@@ -71,15 +57,15 @@ const HeroSection = () => {
         </div>
       </div>
 
-      {/* Carousel Controls - Hidden on mobile */}
-      <button 
+      {/* Carousel Controls */}
+      <button
         onClick={goToPrevSlide}
         className="hidden sm:block absolute left-4 top-1/2 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/75 transition-all"
         aria-label="Previous slide"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
-      <button 
+      <button
         onClick={goToNextSlide}
         className="hidden sm:block absolute right-4 top-1/2 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/75 transition-all"
         aria-label="Next slide"
@@ -105,16 +91,15 @@ const HeroSection = () => {
           {/* Left Side */}
           <div className="space-y-6 md:space-y-8 order-2 lg:order-1 mt-12 lg:mt-0">
             <div className="space-y-3 md:space-y-4">
-              {/* Fancy Button */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-yellow-300 border border-yellow-400 bg-yellow-200/10 backdrop-blur-sm shadow-inner shadow-yellow-400/30 ring-1 ring-yellow-500/30 transition-all">
                 <span className="animate-pulse">✨</span>
                 Premium Interior Design Services
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Transform your {' '}
+                Transform your{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-400">
-                space into Palace
+                  space into Palace
                 </span>
               </h1>
 
@@ -122,121 +107,158 @@ const HeroSection = () => {
                 Bringing a Cherished Life with Golden Moments
               </p>
             </div>
-               
-                 {/* Features
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow bg-gradient-to-r from-yellow-400">
-                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                <span className="text-sm font-medium">5 Years Warranty</span>
-              </div>
-              <div className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow bg-gradient-to-r from-yellow-400">
-                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                <span className="text-sm font-medium">3D Design Preview</span>
-              </div>
-              <div className="flex items-center space-x-2 bg-white px-4 py-2 rounded-full shadow bg-gradient-to-r from-yellow-400">
-                <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
-                <span className="text-sm font-medium">Expert Designers</span>
-              </div>
-            </div> */}
 
-            {/* Contact Info */}
-            {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="flex items-center space-x-3 bg-white p-4 rounded-lg shadow bg-gradient-to-r from-yellow-400">
-                <Phone className="w-5 h-5 text-red-700" />
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Call Us</p>
-                  <p className="text-sm text-gray-600">+91 9433889668</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 bg-white p-4 rounded-lg shadow bg-gradient-to-r from-yellow-400">
-                <Mail className="w-5 h-5 text-red-700" />
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Email</p>
-                  <p className="text-sm text-gray-600">info@cherrygold.com</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3 bg-white p-4 rounded-lg shadow bg-gradient-to-r from-yellow-400">
-                <MapPin className="w-5 h-5 text-red-700" />
-                <div>
-                  <p className="text-sm font-medium text-gray-900">Location</p>
-                  <p className="text-sm text-gray-600">Kolkata, India</p>
-                </div>
-              </div> */}
-            {/* </div> */}
-
-      {/* Book Button */}
-      {!showForm && (
-        <div className="relative z-10 flex  mt-10">
-          <button
-            onClick={() => setShowForm(true)}
-            className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl text-lg font-semibold shadow-lg transition-transform hover:scale-105"
-          >
-            Book
-          </button>
-        </div>
-      )}
-
-      {/* Form Popup */}
-      {showForm && (
-        <div className="absolute inset-0 flex justify-center items-center z-20">
-          <div className="bg-[#f1f1de] rounded-2xl p-6 w-full max-w-lg relative shadow-2xl">
-            {/* Close Button */}
-            <button onClick={() => setShowForm(false)} className="absolute top-3 right-3 text-gray-600 hover:text-black">
-              <X className="w-6 h-6" />
-            </button>
-
-            <div className="text-center mb-4">
-              <h2 className="text-2xl font-bold text-gray-900">Book Free Consultation</h2>
-              <p className="text-gray-600 text-sm">Get personalized design solutions for your space</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input type="text" name="name" value={formData.name} onChange={handleChange} required placeholder="Enter your full name" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
-              <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="Enter your email" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
-              <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required placeholder="Enter your phone number" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500" />
-              <select name="service" value={formData.service} onChange={handleChange} required className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500">
-                <option value="">Select a service</option>
-                <option value="modular-kitchen">Modular Kitchen</option>
-                <option value="wardrobe">Wardrobe</option>
-                <option value="false-ceiling">False Ceiling</option>
-                <option value="tv-unit">TV Unit</option>
-                <option value="bed-design">Bed Design</option>
-                <option value="complete-home">Complete Home Interior</option>
-                <option value="other">Other</option>
-              </select>
-              {/* <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={3}
-                placeholder="Tell us about your project..."
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 resize-none"
-              /> */}
-              <button type="submit" className="w-full bg-gradient-to-r from-gray-900 to-red-800  text-white py-3 px-6 rounded-lg font-medium hover:from-yellow-600 hover:to-yellow-700 transform hover:scale-105 transition-all shadow-md">
-                <Calendar className="w-5 h-5 inline mr-2" />
-                Book Now
+            {/* Button + Offer */}
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center mt-10">
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl text-lg font-semibold shadow-lg transition-transform hover:scale-105"
+              >
+                Book a Free Consultation
               </button>
-            </form>
 
-            <div className="mt-4 text-center">
-              <p className="text-xs sm:text-sm text-gray-500">
-                Or call us directly at{' '}
-                <a href="tel:+919433889668" className="text-orange-600 font-medium hover:underline">
-                  +91 9433889668
-                </a>
-              </p>
+              {/* Offer displayed only on the first slide */}
+              {currentSlide === 0 && (
+  <div className="
+    absolute z-20 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2
+    w-[340px] md:w-[400px] px-8 py-9
+    rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+    bg-gray
+    backdrop-blur-xl border border-yellow-400/20
+
+    flex flex-col justify-center items-center animate-slidein
+  ">
+    <div className="w-fit px-6 py-2 rounded-full bg-white/30 flex items-center gap-2 mb-2 shadow-inner border border-yellow-200/50">
+      <span className="animate-pulse text-xl text-yellow-500">✨</span>
+      <span className="font-semibold text-blue-900 text-lg">10%  OFF</span>
+    </div>
+    <span className="mt-1 text-base md:text-lg font-medium text-blue-800 text-center leading-snug drop-shadow">
+      Full interiors work<br/>
+      <span className="font-normal text-gray-900">except false ceiling and paneling</span>
+    </span>
+    <span className="mt-5 text-sm md:text-base font-medium text-gray-900 text-center">
+      Offer ends on <span className="text-red-600 font-bold animate-blink">15th August, 2025</span>
+    </span>
+  </div>
+)}
+ 
+
+ {currentSlide === 1 && (
+  <div className="
+    absolute z-20 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2
+    w-[340px] md:w-[400px] px-8 py-9
+    rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+   bg-gradient-to-br from-yellow-200/80 via-yellow-300/70 to-yellow-500/90
+    backdrop-blur-xl border border-yellow-400/20
+    backdrop-blur-xl border border-yellow-400/20
+
+    flex flex-col justify-center items-center animate-slidein
+  ">
+    <div className="w-fit px-6 py-2 rounded-full bg-white/30 flex items-center gap-2 mb-2 shadow-inner border border-yellow-200/50">
+      <span className="animate-pulse text-xl text-yellow-500">✨</span>
+      <span className="font-semibold text-blue-900 text-lg">10%  OFF</span>
+    </div>
+    <span className="mt-1 text-base md:text-lg font-medium text-blue-800 text-center leading-snug drop-shadow">
+      Full interiors work<br/>
+      <span className="font-normal text-gray-900">except false ceiling and paneling</span>
+    </span>
+    <span className="mt-5 text-sm md:text-base font-medium text-gray-900 text-center">
+      Offer ends on <span className="text-red-600 font-bold animate-blink">15th August, 2025</span>
+    </span>
+  </div>
+)}
+
+             {currentSlide === 2 && (
+  <div className="
+    absolute z-20 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2
+    w-[340px] md:w-[400px] px-8 py-9
+    rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+   bg-gradient-to-br from-yellow-200/80 via-yellow-300/70 to-yellow-500/90
+    backdrop-blur-xl border border-yellow-400/20
+    backdrop-blur-xl border border-yellow-400/20
+
+    flex flex-col justify-center items-center animate-slidein
+  ">
+    <div className="w-fit px-6 py-2 rounded-full bg-white/30 flex items-center gap-2 mb-2 shadow-inner border border-yellow-200/50">
+      <span className="animate-pulse text-xl text-yellow-500">✨</span>
+      <span className="font-semibold text-blue-900 text-lg">10%  OFF</span>
+    </div>
+    <span className="mt-1 text-base md:text-lg font-medium text-blue-800 text-center leading-snug drop-shadow">
+      Full interiors work<br/>
+      <span className="font-normal text-gray-900">except false ceiling and paneling</span>
+    </span>
+    <span className="mt-5 text-sm md:text-base font-medium text-gray-900 text-center">
+      Offer ends on <span className="text-red-600 font-bold animate-blink">15th August, 2025</span>
+    </span>
+  </div>
+)}
+
+             {currentSlide === 3 && (
+  <div className="
+    absolute z-20 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2
+    w-[340px] md:w-[400px] px-8 py-9
+    rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+   bg-gray-600
+    backdrop-blur-xl border border-yellow-400/20
+    backdrop-blur-xl border border-yellow-400/20
+
+    flex flex-col justify-center items-center animate-slidein
+  ">
+    <div className="w-fit px-6 py-2 rounded-full bg-white/30 flex items-center gap-2 mb-2 shadow-inner border border-yellow-200/50">
+      <span className="animate-pulse text-xl text-yellow-500">✨</span>
+      <span className="font-semibold text-blue-900 text-lg">10%  OFF</span>
+    </div>
+    <span className="mt-1 text-base md:text-lg font-medium text-blue-800 text-center leading-snug drop-shadow">
+      Full interiors work<br/>
+      <span className="font-normal text-gray-900">except false ceiling and paneling</span>
+    </span>
+    <span className="mt-5 text-sm md:text-base font-medium text-gray-900 text-center">
+      Offer ends on <span className="text-red-600 font-bold animate-blink">15th August, 2025</span>
+    </span>
+  </div>
+)}
+l 
+
+            
+            
             </div>
           </div>
         </div>
-        )}
-       </div>
-       </div>
       </div>
-            
-     
+
+      {/* Animations */}
+      <style>{`
+        @keyframes slidein {
+          0% { opacity: 0; transform: translateX(70px);}
+          80% { opacity: 0.8; }
+          100% { opacity: 1; transform: translateX(0);}
+        }
+        @keyframes blink {
+          0%,100%{opacity:1}
+          50%{opacity:0.5}
+        }
+        .animate-slidein{
+          animation:slidein .9s cubic-bezier(.43,.04,.49,.98) both;
+        }
+        .animate-blink{
+          animation:blink 1.3s linear infinite;
+        }
+        .animate-pulse{
+          animation:pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+          0% { opacity: 1;}
+          50% {opacity: 0.6;}
+          100% {opacity: 1;}
+        }
+      `}</style>
+
+      <ConsultationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </section>
   );
 };
 
 export default HeroSection;
-

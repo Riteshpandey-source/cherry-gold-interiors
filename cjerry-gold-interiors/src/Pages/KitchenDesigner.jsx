@@ -1,6 +1,155 @@
-import React, { useState } from 'react';
-import { Palette, RotateCcw, Download, Share2, Eye, Save, Heart } from 'lucide-react';
+import React, { useState } from "react";
+import {
+  Palette, RotateCcw, Download, Share2, Eye, Save, Heart,
+} from "lucide-react";
 
+// Helper to lighten/darken color – for 3D effect
+function lightenColor(color, percent) {
+  return color; // replace with actual color manipulation logic
+}
+function darkenColor(color, percent) {
+  return color; // replace with actual color manipulation logic
+}
+
+// Textures for cabinets (glossy, matte, wooden)
+function getTextureStyle(color, textureType) {
+  switch (textureType) {
+    case "glossy":
+      return {
+        background: `linear-gradient(135deg, ${color.hex} 0%, ${color.hex} 98%)`,
+        transform: "perspective(1200px) rotateX(2.5deg)",
+        filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.1))",
+        border: "1px solid rgba(0,0,0,0.1)",
+        borderLeft: `3px solid ${lightenColor(color.hex, 20)}`,
+        borderBottom: `3px solid ${darkenColor(color.hex, 20)}`,
+        boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
+      };
+    case "wood":
+      return {
+        background: `repeating-linear-gradient(90deg, ${color.hex} 0%, ${color.hex} 100%)`, // Add wood pattern image here
+        filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.1))",
+        border: "1px solid rgba(0,0,0,0.1)",
+        boxShadow: "1px 3px 10px rgba(0,0,0,0.15)",
+      };
+    default: // matte/smooth
+      return {
+        backgroundColor: color.hex,
+        filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.1))",
+        border: "1px solid rgba(0,0,0,0.1)",
+      };
+  }
+}
+
+// Cabinet/Drawer/TallUnit components
+function CabinetDoor({ color, texture, isDrawer }) {
+  const baseStyle = {
+    backgroundColor: color.hex,
+    opacity: 0.88,
+    mixBlendMode: "multiply",
+    border: "1px solid rgba(0,0,0,0.08)",
+    borderTop: "1px solid rgba(255,255,255,0.12)",
+    borderLeft: "2px solid rgba(255,255,255,0.1)",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.1), inset 0 1px 3px rgba(255,255,255,0.15)",
+    backgroundImage:
+      texture === "wood"
+        ? "url(/wood-grain-light.png), linear-gradient(135deg, currentColor 0%, currentColor 100%)"
+        : "",
+    backgroundBlendMode: texture === "wood" ? "overlay, multiply" : "",
+    position: "relative",
+    overflow: "hidden",
+  };
+
+  return (
+    <div className="relative w-full h-full" style={baseStyle}>
+      {/* Glossy reflection for glossy finishes */}
+      {texture === "glossy" && (
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: "15%",
+            background: "linear-gradient(180deg, rgba(255,255,255,0.35), transparent)",
+            pointerEvents: "none",
+          }}
+        />
+      )}
+      {/* Drawer divider line */}
+      {isDrawer && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: "50%",
+            height: 1,
+            background: "rgba(255,255,255,0.13)",
+          }}
+        />
+      )}
+    </div>
+  );
+
+
+  return (
+    <div className="relative h-full">
+      <div className="h-full w-full rounded-sm" style={style}>
+        <div className="absolute inset-0 border border-black border-opacity-10 rounded-sm"></div>
+        {isDrawer && (
+          <div className="absolute left-2 right-2 top-1/2 h-px bg-white bg-opacity-15"></div>
+        )}
+        <div className="absolute top-1 w-full h-1 bg-white bg-opacity-15"></div>
+        {hasHandle && (
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 w-1 h-8 bg-gray-400 rounded-full"></div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Kitchen Island (same as CabinetDoor, just different placement)
+function KitchenIsland({ color, texture }) {
+  const style = {
+    ...getTextureStyle(color, texture),
+    width: "100%",
+    height: "100%",
+    position: "relative",
+    marginLeft: "auto",
+    marginRight: "auto",
+    boxSizing: "border-box",
+    opacity: "0.92",
+    mixBlendMode: "overlay",
+  };
+
+  return (
+    <div className="relative">
+      <div className="h-full w-full rounded-sm" style={style}>
+        <div className="absolute inset-0 border border-black border-opacity-10 rounded-sm"></div>
+        <div className="absolute left-4 right-4 top-4 h-1 bg-white bg-opacity-15 rounded-sm"></div>
+        {/* Drawer-like divisions */}
+        {[1, 2, 3].map((_, i) => (
+          <div
+            key={i}
+            className="absolute left-4 right-4 top-8 h-6 border-t border-black border-opacity-10"
+          ></div>
+        ))}
+        {[1, 2].map((_, i) => (
+          <div
+            key={i}
+            className="absolute h-full w-1 bg-gray-400 rounded-full"
+            style={{
+              right: 8,
+              top: "24px",
+            }}
+          ></div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Your data structure (unchanged)
 const FINISHES = {
   'lacquered-glass': {
     name: 'Lacquered Glass',
@@ -89,91 +238,33 @@ const FINISHES = {
   }
 };
 
-const KITCHEN_IMAGE_URL = 'https://media.designcafe.com/wp-content/uploads/2020/07/24234108/aqua-blue-lacquered-glass-modular-kitchen-interior-design.jpg';
+// Main kitchen preview image background (static, can be changed to your own)
+const KITCHEN_IMAGE_URL = "https://media.designcafe.com/wp-content/uploads/2020/07/24234108/aqua-blue-lacquered-glass-modular-kitchen-interior-design.jpg";
 
-const KitchenDesigner = () => {
-  const [selectedFinish, setSelectedFinish] = useState('lacquered-glass');
-  const [selectedColor, setSelectedColor] = useState(FINISHES['lacquered-glass'].defaultColor);
+function KitchenDesigner() {
+  const [selectedFinish, setSelectedFinish] = useState("lacquered-glass");
+  const [selectedColor, setSelectedColor] = useState(FINISHES["lacquered-glass"].defaultColor);
 
+  // In case you want to change default, set here:
+  // useEffect(() => {
+  //   setSelectedFinish("lacquered-glass");
+  //   setSelectedColor(FINISHES["lacquered-glass"].defaultColor);
+  // }, []);
+
+  // Current finish/color
   const currentFinish = FINISHES[selectedFinish];
   const currentColor = currentFinish.colors[selectedColor];
 
-  const getTextureStyle = (color, texture) => {
-    const baseStyle = {
-      backgroundColor: color.hex,
-    };
-
-    switch (texture) {
-      case 'glossy':
-        return {
-          ...baseStyle,
-          background: `linear-gradient(135deg, ${color.hex} 0%, ${color.hex}dd 30%, ${color.hex}ff 50%, ${color.hex}dd 70%, ${color.hex} 100%)`,
-        };
-      case 'smooth':
-        return {
-          ...baseStyle,
-          background: `linear-gradient(45deg, ${color.hex} 0%, ${color.hex}ee 50%, ${color.hex} 100%)`,
-        };
-      case 'wood':
-        return {
-          ...baseStyle,
-          background: `
-            linear-gradient(90deg, 
-              ${color.hex} 0%, 
-              ${color.hex}cc 15%, 
-              ${color.hex} 30%, 
-              ${color.hex}dd 45%, 
-              ${color.hex} 60%, 
-              ${color.hex}bb 75%, 
-              ${color.hex} 90%, 
-              ${color.hex}ee 100%
-            ),
-            repeating-linear-gradient(0deg, 
-              transparent, 
-              transparent 3px, 
-              rgba(0,0,0,0.1) 3px, 
-              rgba(0,0,0,0.1) 6px
-            )
-          `,
-        };
-      case 'matte':
-        return {
-          ...baseStyle,
-          background: color.hex,
-        };
-      default:
-        return baseStyle;
-    }
-  };
-
+  // Reset to default
   const resetToDefault = () => {
-    setSelectedFinish('lacquered-glass');
-    setSelectedColor(FINISHES['lacquered-glass'].defaultColor);
+    setSelectedFinish("lacquered-glass");
+    setSelectedColor(FINISHES["lacquered-glass"].defaultColor);
   };
 
+  // Finish type selector
   const handleFinishChange = (finishKey) => {
     setSelectedFinish(finishKey);
     setSelectedColor(FINISHES[finishKey].defaultColor);
-  };
-
-  const CabinetDoor = ({ texture, hasHandle = true, isDrawer = false }) => {
-    return (
-      <div
-        className=" py-28 rounded-sm shadow-lg border border-gray-300 relative transition-all duration-300 ease-in-out"
-        style={getTextureStyle(currentColor, texture)}
-      >
-        <div className="absolute inset-1 border border-black border-opacity-20 rounded-sm"></div>
-        {hasHandle && (
-          <div className={`absolute right-1 ${isDrawer ? 'top-4 w-0.5 h-6' : 'top-1/2 -translate-y-1/2 w-0.5 h-4'} bg-gray-400 rounded`}></div>
-        )}
-        {isDrawer && (
-          <div className="absolute left-1 right-1 top-1/2 h-px bg-black bg-opacity-20"></div>
-        )}
-        {texture === 'glossy' && (
-          <div className={`absolute top-0 left-0 right-0 ${isDrawer ? 'h-3' : 'h-2'} bg-white bg-opacity-30 rounded-t-sm`}></div>
-        )}
-      </div>
-    );
   };
 
   return (
@@ -186,14 +277,14 @@ const KitchenDesigner = () => {
         </div>
       </div>
 
+      {/* Main Kitchen Customizer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
-          {/* Kitchen Preview */}
+          {/* Kitchen Preview - Left Side (Large) */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden relative">
               <div className="relative h-96 lg:h-[500px]">
-                {/* Background Image */}
+                {/* Background Image - This is your kitchen background (change URL if you want) */}
                 <div 
                   className="absolute inset-0 bg-cover bg-center z-0"
                   style={{ backgroundImage: `url('${KITCHEN_IMAGE_URL}')` }}
@@ -201,64 +292,49 @@ const KitchenDesigner = () => {
                   <div className="absolute inset-0 bg-black bg-opacity-20"></div>
                 </div>
 
-                {/* Upper Cabinets */}
-                <div className="absolute top-8 left-8 right-8 h-24 z-10">
-                  <div className="grid grid-cols-6 gap-1 h-full">
-                    {[...Array(6)].map((_, i) => (
-                      <CabinetDoor key={`upper-${i}`} texture={currentColor.texture} />
-                    ))}
-                  </div>
+                {/* Upper Cabinets (Color/Finish Overlay) */}
+                <div className="absolute top-8 left-8 right-8 h-24 z-10 grid grid-cols-6 gap-1">
+                  {[...Array(6)].map((_, i) => (
+                    <CabinetDoor
+                      key={`upper-${i}`}
+                      color={currentColor}
+                      texture={currentColor.texture}
+                    />
+                  ))}
                 </div>
 
-                {/* Lower Cabinets */}
-                <div className="absolute bottom-16 left-8 right-8 h-32 z-10">
-                  <div className="grid grid-cols-6 gap-1 h-full">
-                    {[...Array(6)].map((_, i) => (
-                      <CabinetDoor key={`lower-${i}`} texture={currentColor.texture} isDrawer />
-                    ))}
-                  </div>
+                {/* Lower Cabinets (Drawers, Color/Finish Overlay) */}
+                <div className="absolute bottom-16 left-8 right-8 h-32 z-10 grid grid-cols-6 gap-1">
+                  {[...Array(6)].map((_, i) => (
+                    <CabinetDoor
+                      key={`lower-${i}`}
+                      color={currentColor}
+                      texture={currentColor.texture}
+                      isDrawer
+                    />
+                  ))}
                 </div>
 
-                {/* Kitchen Island */}
+                {/* Kitchen Island (Optional, Color/Finish Overlay) */}
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-48 h-20 z-20">
-                  <div
-                    className="w-full h-full rounded-sm shadow-xl border border-gray-300 relative"
-                    style={getTextureStyle(currentColor, currentColor.texture)}
-                  >
-                    <div className="absolute top-0 left-0 right-0 h-2 bg-gray-200 rounded-t-sm"></div>
-                    <div className="absolute top-2 bottom-0 left-0 right-0 grid grid-cols-3 gap-px">
-                      {[...Array(3)].map((_, i) => (
-                        <div key={`island-${i}`} className="border border-black border-opacity-20 rounded-sm relative">
-                          <div className="absolute right-1 top-2 w-0.5 h-3 bg-gray-400 rounded"></div>
-                        </div>
-                      ))}
-                    </div>
-                    {currentColor.texture === 'glossy' && (
-                      <div className="absolute top-2 left-0 right-0 h-2 bg-white bg-opacity-30 rounded-t-sm"></div>
-                    )}
-                  </div>
+                  <KitchenIsland
+                    color={currentColor}
+                    texture={currentColor.texture}
+                  />
                 </div>
 
-                {/* Tall Units */}
-                <div className="absolute top-8 right-8 w-16 h-80 z-10">
-                  <div
-                    className="w-full h-full rounded-sm shadow-lg border border-gray-300 relative"
-                    style={getTextureStyle(currentColor, currentColor.texture)}
-                  >
-                    <div className="absolute inset-1 grid grid-rows-4 gap-px">
-                      {[...Array(4)].map((_, i) => (
-                        <div key={`tall-${i}`} className="border border-black border-opacity-20 rounded-sm relative">
-                          <div className="absolute right-1 top-1/2 -translate-y-1/2 w-0.5 h-2 bg-gray-400 rounded"></div>
-                        </div>
-                      ))}
-                    </div>
-                    {currentColor.texture === 'glossy' && (
-                      <div className="absolute top-0 left-0 right-0 h-4 bg-white bg-opacity-30 rounded-t-sm"></div>
-                    )}
-                  </div>
+                {/* Tall Units (Optional, Color/Finish Overlay) */}
+                <div className="absolute top-8 right-8 w-16 h-80 z-10 grid grid-rows-4 gap-1">
+                  {[...Array(4)].map((_, i) => (
+                    <CabinetDoor
+                      key={`tall-${i}`}
+                      color={currentColor}
+                      texture={currentColor.texture}
+                    />
+                  ))}
                 </div>
 
-                {/* Label */}
+                {/* Finish/Color Label */}
                 <div className="absolute bottom-4 left-4 bg-white bg-opacity-95 px-4 py-2 rounded-lg shadow-lg z-30">
                   <p className="text-sm font-medium text-gray-800">
                     {currentFinish.name} - {currentColor.name}
@@ -268,9 +344,9 @@ const KitchenDesigner = () => {
             </div>
           </div>
 
-          {/* Controls Panel */}
+          {/* Controls Panel - Right Side */}
           <div className="space-y-6">
-            {/* Finish Type Buttons */}
+            {/* Finish Type Selector */}
             <div className="bg-white rounded-lg shadow-lg p-6">
               <div className="mb-4">
                 <h3 className="text-lg font-bold text-gray-900 mb-2">Lacquered Glass</h3>
@@ -334,46 +410,36 @@ const KitchenDesigner = () => {
             {/* Color Palette Grid */}
             <div className="bg-white rounded-lg shadow-lg p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Color Palette</h3>
-              
               {[0, 5].map((startIndex) => (
-                <div key={`row-${startIndex}`} className="grid grid-cols-5 gap-2 mb-2">
+                <div
+                  key={`row-${startIndex}`}
+                  className="grid grid-cols-5 gap-2 mb-2"
+                >
                   {Object.entries(currentFinish.colors)
                     .slice(startIndex, startIndex + 5)
                     .map(([key, color]) => (
                       <button
                         key={key}
                         onClick={() => setSelectedColor(key)}
-                        className={`relative aspect-square rounded-lg border-2 transition-all duration-300 hover:scale-105 ${
+                        className={`aspect-square rounded-lg border-2 transition-all duration-300 hover:scale-105 ${
                           selectedColor === key
-                            ? 'border-orange-500 ring-2 ring-orange-200'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? "border-orange-500 ring-2 ring-orange-200"
+                            : "border-gray-200 hover:border-gray-300"
                         }`}
-                        title={color.name}
                       >
                         <div
                           className="w-full h-full rounded-md"
                           style={getTextureStyle(color, color.texture)}
-                        ></div>
+                        />
                         {selectedColor === key && (
-                          <div className="absolute -top-1 -right-1 w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center">
-                            <div className="w-2 h-2 bg-white rounded-full"></div>
-                          </div>
-                        )}
-                        {(key === 'aquamarine' || key === 'horizontal-zircote') && (
-                          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-teal-500 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
-                            {color.name}
-                          </div>
+                          <span className="sr-only">
+                            {color.name} (selected)
+                          </span>
                         )}
                       </button>
                     ))}
                 </div>
               ))}
-              
-              <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-                <p className="text-sm font-medium text-gray-900">{currentColor.name}</p>
-                <p className="text-xs text-gray-600">{currentFinish.description}</p>
-                <p className="text-xs text-gray-500 mt-1">Finish: {currentFinish.name}</p>
-              </div>
             </div>
 
             {/* Action Buttons */}
@@ -383,27 +449,27 @@ const KitchenDesigner = () => {
                   onClick={resetToDefault}
                   className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-300"
                 >
-                  <RotateCcw className="w-4 h-4" />
+                  <RotateCcw size={16} />
                   <span>Reset to Default</span>
                 </button>
-                
+
                 <button className="w-full bg-orange-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-orange-600 transition-colors duration-300">
                   Get Quote for This Design
                 </button>
-                
+
                 <button className="w-full bg-blue-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-600 transition-colors duration-300">
                   Book 3D Consultation
                 </button>
-                
+
                 <div className="grid grid-cols-3 gap-2">
                   <button className="flex items-center justify-center p-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-300">
-                    <Save className="w-4 h-4" />
+                    <Save size={16} />
                   </button>
                   <button className="flex items-center justify-center p-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-300">
-                    <Share2 className="w-4 h-4" />
+                    <Share2 size={16} />
                   </button>
                   <button className="flex items-center justify-center p-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-300">
-                    <Download className="w-4 h-4" />
+                    <Download size={16} />
                   </button>
                 </div>
               </div>
@@ -412,9 +478,10 @@ const KitchenDesigner = () => {
             {/* Price Estimate */}
             <div className="bg-gradient-to-r from-orange-500 to-yellow-600 rounded-lg p-6 text-white">
               <h3 className="text-lg font-semibold mb-2">Estimated Cost</h3>
-              <div className="text-2xl font-bold mb-2">₹2,50,000 - ₹4,50,000</div>
+              <div className="text-2xl font-bold mb-2">₹2,50,000 – ₹4,50,000</div>
               <div className="text-sm opacity-90 mb-4">
-                Based on L-shaped kitchen (120 sq ft) with {currentFinish.name} finish
+                Based on L-shaped kitchen (120 sq ft) with{" "}
+                {currentFinish.name} finish
               </div>
               <button className="bg-white text-orange-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-300 w-full">
                 Get Detailed Quote
@@ -425,21 +492,44 @@ const KitchenDesigner = () => {
 
         {/* Features Section */}
         <div className="mt-16 bg-white rounded-lg shadow-lg p-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Why Choose Our Kitchen Designer?</h3>
-          
+          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+            Why Choose Our Kitchen Designer?
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
-              { icon: Eye, color: 'orange', title: 'Real-time Preview', description: 'See instant changes as you select different finishes and colors' },
-              { icon: Palette, color: 'blue', title: '50+ Color Options', description: 'Choose from premium materials and extensive color palette' },
-              { icon: Download, color: 'green', title: 'Save & Share', description: 'Save your designs and share with family for feedback' },
-              { icon: Heart, color: 'purple', title: '10,000+ Happy Customers', description: 'Trusted by thousands of satisfied customers across India' }
-            ].map((feature, index) => (
-              <div key={index} className="text-center">
-                <div className={`w-16 h-16 bg-${feature.color}-100 rounded-full flex items-center justify-center mx-auto mb-4`}>
-                  <feature.icon className={`w-8 h-8 text-${feature.color}-600`} />
+              {
+                Icon: Eye,
+                color: "orange",
+                title: "Real-time Preview",
+                description: "See instant changes as you select different finishes and colors",
+              },
+              {
+                Icon: Palette,
+                color: "blue",
+                title: "50+ Color Options",
+                description: "Choose from premium materials and extensive color palette",
+              },
+              {
+                Icon: Download,
+                color: "green",
+                title: "Save & Share",
+                description: "Save your designs and share with family for feedback",
+              },
+              {
+                Icon: Heart,
+                color: "purple",
+                title: "10,000+ Happy Customers",
+                description: "Trusted by thousands of satisfied customers across India",
+              },
+            ].map(({ Icon, color, title, description }, idx) => (
+              <div key={idx} className="text-center">
+                <div
+                  className={`w-16 h-16 bg-${color}-100 rounded-full flex items-center justify-center mx-auto mb-4`}
+                >
+                  <Icon className={`w-8 h-8 text-${color}-600`} />
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">{feature.title}</h4>
-                <p className="text-gray-600 text-sm">{feature.description}</p>
+                <h4 className="font-semibold text-gray-900 mb-2">{title}</h4>
+                <p className="text-gray-600 text-sm">{description}</p>
               </div>
             ))}
           </div>
@@ -447,6 +537,6 @@ const KitchenDesigner = () => {
       </div>
     </div>
   );
-};
+}
 
 export default KitchenDesigner;
